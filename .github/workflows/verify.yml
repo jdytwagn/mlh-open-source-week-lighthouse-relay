@@ -1,0 +1,22 @@
+name: Verify Lighthouse Relay
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Test the game and replay all four endings
+        run: |
+          python3 -m unittest -v
+          python3 lighthouse_relay.py --route shore,brace,light
+          python3 lighthouse_relay.py --route stairs,brace,light
+          python3 lighthouse_relay.py --route shore,hurry,light
+          python3 lighthouse_relay.py --route stairs,hurry,signal
